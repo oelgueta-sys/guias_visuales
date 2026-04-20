@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UCN - Lenguaje Unión Salud S3-M02</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;0,9..40,800;0,9..40,900;1,9..40,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #003366;
+            --evitar-bg: #FEF0F0;
+            --evitar-border: #CC2222;
+            --evitar-text: #991B1B;
+            --usar-bg: #F0FAF4;
+            --usar-border: #16A34A;
+            --usar-text: #14532D;
+            --muted: #64748B;
+            --text-main: #1E293B;
+            --divider: #D1DDED;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: #F8FAFC;
+            display: flex;
+            justify-content: center;
+            padding: 0;
+        }
+
+        /* Formato A4 Vertical */
+        .a4-page {
+            width: 794px;
+            height: 1123px;
+            background: white;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        /* Header */
+        header {
+            padding: 25px 40px 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            border-bottom: 3px solid var(--navy);
+        }
+
+        .logo-text {
+            font-weight: 800;
+            font-size: 16px;
+            color: var(--navy);
+            letter-spacing: -0.5px;
+        }
+
+        .header-meta {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--muted);
+            text-transform: uppercase;
+        }
+
+        /* Cover Band */
+        .cover-band {
+            background-color: var(--navy);
+            background-image: radial-gradient(rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 15px 15px;
+            padding: 30px 40px;
+            color: white;
+        }
+
+        .eyebrow {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            opacity: 0.8;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .cover-title {
+            font-size: 32px;
+            font-weight: 800;
+        }
+
+        /* Main Content */
+        main {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 40px 0;
+        }
+
+        .anchor-phrase {
+            font-size: 44px;
+            font-weight: 800;
+            color: var(--navy);
+            text-align: center;
+            padding: 0 60px;
+            margin-bottom: 50px;
+            line-height: 1.1;
+            letter-spacing: -1.5px;
+        }
+
+        /* Layout B: Filas Horizontales */
+        .row-container {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .substitution-row {
+            position: relative;
+            display: flex;
+            height: 180px;
+            border-top: 1px solid var(--divider);
+            border-bottom: 1px solid var(--divider);
+            margin-bottom: -1px;
+        }
+
+        .watermark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 160px;
+            font-weight: 900;
+            color: var(--navy);
+            opacity: 0.05;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .col {
+            width: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 50px;
+            z-index: 1;
+        }
+
+        .col-evitar {
+            background-color: var(--evitar-bg);
+            border-left: 12px solid var(--evitar-border);
+        }
+
+        .col-usar {
+            background-color: var(--usar-bg);
+            border-left: 12px solid var(--usar-border);
+        }
+
+        .emoji-anchor {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .chip {
+            font-size: 9px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .evitar-text {
+            font-size: 22px;
+            font-weight: 400;
+            font-style: italic;
+            color: var(--evitar-text);
+            line-height: 1.2;
+        }
+
+        .usar-text {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--usar-text);
+            line-height: 1.2;
+        }
+
+        .arrow-divider {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 40px;
+            font-weight: 300;
+            color: var(--divider);
+            background: white;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            z-index: 2;
+        }
+
+        /* Prohibitions Band */
+        .prohibitions-band {
+            background-color: var(--navy);
+            padding: 25px 40px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .prohibition-item {
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Footer */
+        footer {
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="a4-page">
+    <header>
+        <div class="logo-text">CRUZ NACIONAL</div>
+        <div class="header-meta">Universidad Cruz Nacional | Uso Interno</div>
+    </header>
+
+    <div class="cover-band">
+        <span class="eyebrow">GUÍA VISUAL · PLAN COMÚN · S3-M02</span>
+        <h1 class="cover-title">Lenguaje Unión Salud</h1>
+    </div>
+
+    <main>
+        <h2 class="anchor-phrase">Una palabra distinta.<br>Una respuesta distinta.</h2>
+
+        <div class="row-container">
+            <div class="substitution-row">
+                <div class="watermark">01</div>
+                <div class="col col-evitar">
+                    <div class="emoji-anchor">🚫</div>
+                    <div class="chip" style="color: var(--evitar-text)">Cierra la conversación</div>
+                    <div class="evitar-text">"Comprar / Precio / Costo"</div>
+                </div>
+                <div class="arrow-divider">→</div>
+                <div class="col col-usar">
+                    <div class="emoji-anchor">✅</div>
+                    <div class="chip" style="color: var(--usar-text)">Abre la conversación</div>
+                    <div class="usar-text">"Activar / Valor mensual / Inversión"</div>
+                </div>
+            </div>
+
+            <div class="substitution-row">
+                <div class="watermark">02</div>
+                <div class="col col-evitar">
+                    <div class="emoji-anchor">🚫</div>
+                    <div class="chip" style="color: var(--evitar-text)">Genera resistencia</div>
+                    <div class="evitar-text">"Es un seguro de salud"</div>
+                </div>
+                <div class="arrow-divider">→</div>
+                <div class="col col-usar">
+                    <div class="emoji-anchor">✅</div>
+                    <div class="chip" style="color: var(--usar-text)">Genera confianza</div>
+                    <div class="usar-text">"Es una membresía de salud"</div>
+                </div>
+            </div>
+
+            <div class="substitution-row">
+                <div class="watermark">03</div>
+                <div class="col col-evitar">
+                    <div class="emoji-anchor">🚫</div>
+                    <div class="chip" style="color: var(--evitar-text)">Deja la decisión abierta</div>
+                    <div class="evitar-text">"¿Quizás le interesa?"</div>
+                </div>
+                <div class="arrow-divider">→</div>
+                <div class="col col-usar">
+                    <div class="emoji-anchor">✅</div>
+                    <div class="chip" style="color: var(--usar-text)">Invita a la acción</div>
+                    <div class="usar-text">"¿Le gustaría activarlo hoy?"</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="prohibitions-band">
+        <div class="prohibition-item"><span>🚫</span> Sin presionar</div>
+        <div class="prohibition-item"><span>🚫</span> Sin llamarlo seguro</div>
+        <div class="prohibition-item"><span>🚫</span> Sin improvisar el lenguaje</div>
+    </div>
+
+    <footer>
+        <div>PCC-C1-S3-M02</div>
+        <div>UCN · Uso Interno</div>
+    </footer>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universidad Cruz Nacional — Hub de Guías Visuales</title>
+    <link rel="icon" type="image/png" href="./logo_universidad.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;0,9..40,800;0,9..40,900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['"DM Sans"', 'sans-serif'] },
+                    colors: {
+                        navy:   '#003366',
+                        navy2:  '#1E3A5F',
+                        amber1: '#D97706',
+                        clinic: '#F1F5F9',
+                        ink:    '#1E293B',
+                        muted:  '#64748B',
+                        line:   '#E2E8F0'
+                    },
+                    boxShadow: {
+                        card: '0 1px 2px rgba(15,23,42,.04), 0 8px 24px -12px rgba(15,23,42,.12)',
+                        cardHover: '0 2px 4px rgba(15,23,42,.06), 0 16px 32px -12px rgba(0,51,102,.25)'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html, body { font-family: 'DM Sans', sans-serif; color: #1E293B; background: #F1F5F9; }
+        .bg-grid {
+            background-image:
+                linear-gradient(rgba(0,51,102,.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,51,102,.04) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+        .card { transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+        .card:hover { transform: translateY(-2px); }
+        .tag-on   { background: #E6F0FA; color: #003366; }
+        .tag-cc   { background: #FEF3C7; color: #92400E; }
+        .pill     { font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+        .empty    { display: none; }
+        .is-empty .empty { display: flex; }
+        .is-empty .grid-wrap { display: none; }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <header class="bg-navy text-white">
+        <div class="bg-grid">
+            <div class="max-w-6xl mx-auto px-6 py-10 md:py-14 flex flex-col md:flex-row md:items-center gap-6">
+                <div class="flex items-center gap-4">
+                    <div class="bg-white rounded-2xl p-2 shadow-card">
+                        <img src="./logo_universidad.png" alt="Logo Universidad Cruz Nacional" class="h-16 w-16 object-contain">
+                    </div>
+                    <div>
+                        <p class="text-xs uppercase tracking-[.2em] text-white/70">Hub Central</p>
+                        <h1 class="text-2xl md:text-3xl font-extrabold leading-tight">Universidad Cruz Nacional</h1>
+                        <p class="text-sm md:text-base text-white/80">Guías visuales oficiales — Clínica Cruz Nacional &amp; Unión Salud</p>
+                    </div>
+                </div>
+
+                <div class="md:ml-auto flex items-center gap-3">
+                    <div class="flex items-center gap-2 bg-white/10 border border-white/15 rounded-full px-3 py-1.5 text-xs backdrop-blur">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                        <span class="pill" id="countBadge">0 guías disponibles</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-6 py-10">
+
+        <section class="mb-8">
+            <label for="searchInput" class="sr-only">Buscar guía</label>
+            <div class="relative">
+                <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input
+                    id="searchInput"
+                    type="search"
+                    autocomplete="off"
+                    placeholder="Buscar por módulo, semana o tema (ej: 'niveles', 'S03', 'lenguaje')…"
+                    class="w-full pl-12 pr-4 py-3.5 bg-white border border-line rounded-2xl shadow-card focus:outline-none focus:ring-2 focus:ring-navy focus:border-transparent text-ink placeholder:text-muted"
+                >
+            </div>
+        </section>
+
+        <section id="onboardingSection" class="mb-10">
+            <div class="flex items-center gap-3 mb-5">
+                <span class="inline-flex items-center gap-2 tag-on text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+                    Onboarding
+                </span>
+                <div class="h-px bg-line flex-1"></div>
+                <span class="text-xs text-muted pill" id="onCount">0 guías</span>
+            </div>
+
+            <div id="onboardingGridWrap" class="grid-wrap">
+                <div id="onboardingGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+            </div>
+            <div class="empty items-center justify-center py-12 text-center">
+                <p class="text-muted text-sm">Sin resultados para Onboarding con tu búsqueda.</p>
+            </div>
+        </section>
+
+        <section id="emptyGlobal" class="hidden bg-white border border-line rounded-2xl p-10 text-center shadow-card">
+            <svg class="w-10 h-10 mx-auto mb-3 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <p class="text-ink font-semibold">No encontramos guías con ese término</p>
+            <p class="text-muted text-sm mt-1">Probá con otro módulo, semana o palabra clave.</p>
+        </section>
+
+    </main>
+
+    <footer class="border-t border-line bg-white">
+        <div class="max-w-6xl mx-auto px-6 py-6 flex flex-col md:flex-row items-start md:items-center gap-2 md:gap-4 text-xs text-muted">
+            <p>© <span id="year"></span> Universidad Cruz Nacional — Clínica Cruz Nacional &amp; Unión Salud.</p>
+            <span class="hidden md:inline">·</span>
+            <p>Todos los materiales son de uso interno confidencial.</p>
+        </div>
+    </footer>
+
+    <template id="cardTpl">
+        <a class="card group block bg-white border border-line rounded-2xl p-5 shadow-card hover:shadow-cardHover hover:border-navy/30 focus:outline-none focus:ring-2 focus:ring-navy">
+            <div class="flex items-start justify-between gap-3 mb-3">
+                <span class="tag-on text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-md" data-role="pill"></span>
+                <svg class="w-5 h-5 text-muted group-hover:text-navy transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="7" y1="17" x2="17" y2="7"/>
+                    <polyline points="7 7 17 7 17 17"/>
+                </svg>
+            </div>
+            <h3 class="text-lg font-extrabold text-ink leading-tight" data-role="title"></h3>
+            <p class="text-sm text-muted mt-1" data-role="subtitle"></p>
+            <div class="mt-4 pt-4 border-t border-line flex items-center justify-between">
+                <span class="text-xs text-muted pill" data-role="meta"></span>
+                <span class="text-xs font-semibold text-navy group-hover:underline">Abrir guía →</span>
+            </div>
+        </a>
+    </template>
+
+    <script>
+        const guides = [
+            {
+                program: 'ON',
+                programLabel: 'Onboarding',
+                week: 'S03',
+                weekLabel: 'Semana 03',
+                module: 'M01',
+                title: 'M01',
+                subtitle: 'Niveles Unión Salud',
+                path: './ON/S03/M01/index.html'
+            },
+            {
+                program: 'ON',
+                programLabel: 'Onboarding',
+                week: 'S03',
+                weekLabel: 'Semana 03',
+                module: 'M02',
+                title: 'M02',
+                subtitle: 'Lenguaje Unión Salud',
+                path: './ON/S03/M02/index.html'
+            }
+        ];
+
+        const cleanName = (s) => s.replace(/[-_]+/g, ' ').trim();
+
+        const tpl = document.getElementById('cardTpl');
+        const onGrid = document.getElementById('onboardingGrid');
+
+        function renderCards(list) {
+            onGrid.innerHTML = '';
+            list.filter(g => g.program === 'ON').forEach(g => {
+                const node = tpl.content.firstElementChild.cloneNode(true);
+                node.href = g.path;
+                node.setAttribute('data-haystack',
+                    [g.program, g.programLabel, g.week, g.weekLabel, g.module, g.title, g.subtitle]
+                        .join(' ').toLowerCase()
+                );
+                node.querySelector('[data-role="pill"]').textContent = `${g.week} · ${g.module}`;
+                node.querySelector('[data-role="title"]').textContent = cleanName(g.title);
+                node.querySelector('[data-role="subtitle"]').textContent = g.subtitle;
+                node.querySelector('[data-role="meta"]').textContent = `${g.programLabel} · ${g.weekLabel}`;
+                onGrid.appendChild(node);
+            });
+        }
+
+        function applyFilter(q) {
+            const query = q.trim().toLowerCase();
+            const cards = onGrid.querySelectorAll('.card');
+            let onVisible = 0;
+
+            cards.forEach(c => {
+                const hay = c.getAttribute('data-haystack') || '';
+                const match = !query || hay.includes(query);
+                c.style.display = match ? '' : 'none';
+                if (match) onVisible++;
+            });
+
+            const onSection = document.getElementById('onboardingSection');
+            onSection.classList.toggle('is-empty', onVisible === 0);
+
+            document.getElementById('onCount').textContent =
+                `${onVisible} ${onVisible === 1 ? 'guía' : 'guías'}`;
+
+            const totalVisible = onVisible;
+            document.getElementById('emptyGlobal').classList.toggle('hidden', totalVisible !== 0);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCards(guides);
+            document.getElementById('countBadge').textContent =
+                `${guides.length} ${guides.length === 1 ? 'guía disponible' : 'guías disponibles'}`;
+            document.getElementById('year').textContent = new Date().getFullYear();
+            applyFilter('');
+
+            const input = document.getElementById('searchInput');
+            input.addEventListener('input', (e) => applyFilter(e.target.value));
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') { input.value = ''; applyFilter(''); }
+            });
+        });
+    </script>
+</body>
+</html>

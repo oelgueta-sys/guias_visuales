@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UCN - Niveles Unión Salud S3-M01</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,700;0,9..40,800;0,9..40,900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #003366;
+            --amber: #D97706;
+            --text-main: #1E293B;
+            --muted: #64748B;
+            --inicia: #16A34A;
+            --plata: #64748B;
+            --oro: #D97706;
+            --diamante: #1E3A5F;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: #F1F5F9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'DM Sans', sans-serif;
+            color: var(--text-main);
+        }
+
+        /* Formato A4 Vertical */
+        .a4-page {
+            width: 794px;
+            height: 1123px;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            padding: 0;
+        }
+
+        /* Frase Ancla */
+        .anchor-section {
+            padding: 70px 40px 40px 40px;
+            text-align: center;
+        }
+
+        .anchor-phrase {
+            font-size: 54px;
+            font-weight: 800;
+            color: var(--navy);
+            letter-spacing: -2px;
+            line-height: 1.1;
+        }
+
+        /* Container de Filas */
+        .rows-container {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 0 40px;
+            gap: 15px;
+        }
+
+        .level-row {
+            position: relative;
+            display: flex;
+            align-items: center;
+            height: 160px;
+            border-radius: 0 8px 8px 0;
+            overflow: hidden;
+        }
+
+        .watermark {
+            position: absolute;
+            right: 20px;
+            bottom: -30px;
+            font-size: 200px;
+            font-weight: 900;
+            line-height: 1;
+            z-index: 0;
+            pointer-events: none;
+            letter-spacing: -10px;
+        }
+
+        .col-left {
+            width: 35%;
+            padding-left: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            z-index: 1;
+        }
+
+        .col-right {
+            width: 65%;
+            padding: 0 40px 0 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            z-index: 1;
+        }
+
+        .emoji-display {
+            font-size: 42px;
+            margin-bottom: 4px;
+        }
+
+        .level-name {
+            font-size: 28px;
+            font-weight: 700;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .price-tag {
+            font-size: 14px;
+            color: var(--muted);
+            font-weight: 400;
+            margin-top: 4px;
+        }
+
+        .benefit-text {
+            font-size: 18px;
+            font-weight: 400;
+            line-height: 1.4;
+        }
+
+        .action-text {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--inicia);
+            margin-top: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Estilos Específicos por Nivel */
+        .inicia-row { border-left: 8px solid var(--inicia); background-color: rgba(22, 163, 74, 0.05); }
+        .inicia-row .watermark { color: rgba(22, 163, 74, 0.05); }
+
+        .plata-row { border-left: 8px solid var(--plata); background-color: rgba(100, 116, 139, 0.05); }
+        .plata-row .watermark { color: rgba(100, 116, 139, 0.05); }
+
+        .oro-row { 
+            border-left: 10px solid var(--oro); 
+            background-color: rgba(217, 119, 6, 0.08);
+            height: 180px; /* Un poco más alta */
+        }
+        .oro-row .watermark { color: rgba(217, 119, 6, 0.07); }
+        
+        .badge-oro {
+            background-color: var(--oro);
+            color: white;
+            font-size: 9px;
+            font-weight: 700;
+            padding: 4px 8px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .diamante-row { border-left: 8px solid var(--diamante); background-color: rgba(30, 58, 95, 0.05); }
+        .diamante-row .watermark { color: rgba(30, 58, 95, 0.05); }
+
+        /* Cierre y Prohibiciones */
+        .closing-section {
+            padding: 30px 40px;
+            text-align: center;
+        }
+
+        .closing-phrase {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--amber);
+        }
+
+        .prohibitions-band {
+            background-color: var(--navy);
+            padding: 25px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .prohibition {
+            color: white;
+            font-weight: 700;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Footer */
+        footer {
+            padding: 15px 40px;
+            border-top: 2px solid var(--navy);
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="a4-page">
+    <div class="anchor-section">
+        <h1 class="anchor-phrase">Tú eres quien se la da a conocer.</h1>
+    </div>
+
+    <div class="rows-container">
+        
+        <div class="level-row inicia-row">
+            <div class="watermark">01</div>
+            <div class="col-left">
+                <div class="emoji-display">📲</div>
+                <div class="level-name">INICIA</div>
+                <div class="price-tag">Gratis — descarga la app</div>
+            </div>
+            <div class="col-right">
+                <p class="benefit-text">Acceso al ecosistema Unión Salud</p>
+                <p class="action-text">"Orienta a cada paciente a descargarlo"</p>
+            </div>
+        </div>
+
+        <div class="level-row plata-row">
+            <div class="watermark">02</div>
+            <div class="col-left">
+                <div class="emoji-display">🥈</div>
+                <div class="level-name">PLATA</div>
+                <div class="price-tag">$4.990 / mes</div>
+            </div>
+            <div class="col-right">
+                <p class="benefit-text">Copago máximo urgencia · 50% exámenes · Re-control gratis</p>
+            </div>
+        </div>
+
+        <div class="level-row oro-row">
+            <div class="watermark">03</div>
+            <div class="col-left">
+                <div class="emoji-display">🥇</div>
+                <div class="level-name">ORO <span class="badge-oro">PRESENTAR SIEMPRE</span></div>
+                <div class="price-tag">$9.990 / mes</div>
+            </div>
+            <div class="col-right">
+                <p class="benefit-text">2ª urgencia a 1 UF · Dental gratis · Telemedicina</p>
+            </div>
+        </div>
+
+        <div class="level-row diamante-row">
+            <div class="watermark">04</div>
+            <div class="col-left">
+                <div class="emoji-display">💎</div>
+                <div class="level-name">DIAMANTE</div>
+                <div class="price-tag">$17.250 / mes</div>
+            </div>
+            <div class="col-right">
+                <p class="benefit-text">A partir de 2ª urgencia GRATIS</p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="closing-section">
+        <p class="closing-phrase">"Por $5.000 más que Plata, la segunda urgencia cuesta la mitad."</p>
+    </div>
+
+    <div class="prohibitions-band">
+        <div class="prohibition"><span>🚫</span> No es un seguro</div>
+        <div class="prohibition"><span>🚫</span> Sin condicionar la atención</div>
+        <div class="prohibition"><span>🚫</span> Sin omitir la app</div>
+    </div>
+
+    <footer>
+        <div>PCC-C1-S3-M01</div>
+        <div>UCN · Uso Interno</div>
+    </footer>
+</div>
+
+</body>
+</html>
